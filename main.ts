@@ -23,6 +23,7 @@ type Pos = { entry: number; peak: number; adds: number; born: number };
 
 const coins = new Map<string, Coin>();
 const pos = new Map<string, Pos>();
+const attempted = new Set<string>();
 let orderN = 0;
 const oid = (p: string) => `${p}${++orderN}`;
 
@@ -107,7 +108,7 @@ rl.on("line", (line: string) => {
   if (pos.size < MAX_POS && cash >= ENTRY) {
     const cands: [number, string][] = [];
     for (const [mint, c] of coins) {
-      if (pos.has(mint) || held.has(mint)) continue;
+      if (pos.has(mint) || held.has(mint) || attempted.has(mint)) continue;
       if (c.first <= 0 || c.price <= 0) continue;
       const gain = c.price / c.first;
       if (gain < 1.5 || gain > 5.0) continue;
@@ -122,6 +123,7 @@ rl.on("line", (line: string) => {
       if (pos.size >= MAX_POS || cash < ENTRY || orders.length >= 14) break;
       orders.push({ side: "buy", client_id: oid("b"), mint,
                     quote_lamports: String(ENTRY), max_slippage_bps: 1000 });
+      attempted.add(mint);
       pos.set(mint, { entry: coins.get(mint)!.price, peak: 1, adds: 0,
                       born: slot });
       cash -= ENTRY;
