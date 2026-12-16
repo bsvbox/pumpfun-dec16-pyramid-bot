@@ -6,16 +6,16 @@
 import * as readline from "node:readline";
 
 const LAMPORTS = 1_000_000_000;
-const ENTRY = 50_000_000;
-const ADD = 50_000_000;
-const MAX_POS = 5;
-const STOP = 0.85;
-const TAKE = 1.5;
+const ENTRY = 500_000_000;
+const ADD = 500_000_000;
+const MAX_POS = 3;
+const STOP = 0.7;
+const TAKE = 3.0;
 const TRAIL_ARM = 1.8;
 const TRAIL_DROP = 0.65;
-const TIME_STOP_SLOTS = 300;
-const ADD1 = 99;
-const ADD2 = 100;
+const TIME_STOP_SLOTS = 3000;
+const ADD1 = 1.5;
+const ADD2 = 2.5;
 
 type Coin = { first: number; price: number; buys: number; sells: number;
               users: Set<string>; real: number; born: number };
@@ -110,11 +110,11 @@ rl.on("line", (line: string) => {
       if (pos.has(mint) || held.has(mint)) continue;
       if (c.first <= 0 || c.price <= 0) continue;
       const gain = c.price / c.first;
-      if (gain < 1.15 || gain > 1.6) continue;
-      if (c.buys < 8 || c.users.size < 6) continue;
+      if (gain < 3.0 || gain > 10.0) continue;
+      if (c.buys < 30 || c.users.size < 20) continue;
       if (c.sells > c.buys) continue;
-      if (c.real < 1_000_000_000 || c.real > 60 * LAMPORTS) continue;
-      if (slot - c.born > 1500) continue;
+      if (c.real < 5_000_000_000 || c.real > 60 * LAMPORTS) continue;
+      if (slot - c.born > 6000) continue;
       cands.push([gain, mint]);
     }
     cands.sort((a, b) => b[0] - a[0]);
