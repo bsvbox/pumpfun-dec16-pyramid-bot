@@ -6,14 +6,14 @@
 import * as readline from "node:readline";
 
 const LAMPORTS = 1_000_000_000;
-const ENTRY = 50_000_000;
-const ADD = 50_000_000;
+const ENTRY = 100_000_000;
+const ADD = 100_000_000;
 const MAX_POS = 5;
-const STOP = 0.75;
+const STOP = 0.85;
 const TAKE = 2.5;
 const TRAIL_ARM = 1.8;
 const TRAIL_DROP = 0.65;
-const TIME_STOP_SLOTS = 1500;
+const TIME_STOP_SLOTS = 600;
 const ADD1 = 1.4;
 const ADD2 = 2.0;
 
@@ -110,11 +110,11 @@ rl.on("line", (line: string) => {
       if (pos.has(mint) || held.has(mint)) continue;
       if (c.first <= 0 || c.price <= 0) continue;
       const gain = c.price / c.first;
-      if (gain < 1.35 || gain > 4.0) continue;
-      if (c.buys < 6 || c.users.size < 4) continue;
+      if (gain < 2.0 || gain > 6.0) continue;
+      if (c.buys < 15 || c.users.size < 10) continue;
       if (c.sells > c.buys) continue;
-      if (c.real < 300_000_000 || c.real > 60 * LAMPORTS) continue;
-      if (slot - c.born > 3000) continue;
+      if (c.real < 2_000_000_000 || c.real > 60 * LAMPORTS) continue;
+      if (slot - c.born > 1500) continue;
       cands.push([gain, mint]);
     }
     cands.sort((a, b) => b[0] - a[0]);
