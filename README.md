@@ -11,5 +11,5 @@ positions. Paper money only.
 
 ![make.fun](https://make.fun/badge.svg)
 
-Run: `python3 main.py` reads hello/batch lines on stdin and replies with
+Run: `node main.ts` reads hello/batch lines on stdin and replies with
 one orders line per batch.
