@@ -9,11 +9,11 @@ const LAMPORTS = 1_000_000_000;
 const ENTRY = 100_000_000;
 const ADD = 100_000_000;
 const MAX_POS = 5;
-const STOP = 0.8;
-const TAKE = 2.0;
+const STOP = 0.9;
+const TAKE = 1.6;
 const TRAIL_ARM = 1.8;
 const TRAIL_DROP = 0.65;
-const TIME_STOP_SLOTS = 900;
+const TIME_STOP_SLOTS = 450;
 const ADD1 = 1.4;
 const ADD2 = 2.0;
 
