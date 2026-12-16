@@ -6,8 +6,8 @@
 import * as readline from "node:readline";
 
 const LAMPORTS = 1_000_000_000;
-const ENTRY = 100_000_000;
-const ADD = 100_000_000;
+const ENTRY = 200_000_000;
+const ADD = 200_000_000;
 const MAX_POS = 5;
 const STOP = 0.9;
 const TAKE = 1.6;
@@ -114,7 +114,7 @@ rl.on("line", (line: string) => {
       if (gain < 1.5 || gain > 5.0) continue;
       if (c.buys < 12 || c.users.size < 8) continue;
       if (c.sells > c.buys) continue;
-      if (c.real < 12_500_000_000 || c.real > 60 * LAMPORTS) continue;
+      if (c.real < 25_000_000_000 || c.real > 60 * LAMPORTS) continue;
       if (slot - c.born > 3000) continue;
       cands.push([gain, mint]);
     }
